@@ -32,7 +32,7 @@ namespace StulSoft.JewishCalendar4.Service
                         var gminiRequest = $"Когда в {DateTime.UtcNow.Year} году будет {hebrewDate.Hm}, {hebrewDate.Hd} (одной строкой)?";
                         string resultPart2;
                         var gminiTask = Task.Run(() => gminiClient.Models.GenerateContentAsync(
-                                              model: "gemini-3-flash-preview", contents: gminiRequest
+                                              model: "gemini-3.5-flash-lite", contents: gminiRequest
                                               ));
                         gminiTask.Wait();
                         if (gminiTask.IsCompletedSuccessfully)
